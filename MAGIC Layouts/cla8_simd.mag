@@ -1,0 +1,102 @@
+magic
+tech scmos
+timestamp 1794337402
+<< metal2 >>
+rect 56 124 60 1102
+rect 56 1098 2193 1102
+rect 2304 1097 2352 1101
+rect 2348 540 2352 1101
+<< m2contact >>
+rect 2189 1098 2193 1102
+rect 2304 1097 2308 1101
+rect 2348 540 2352 544
+use cla4_simd_cell cla0
+timestamp 1700000000
+transform 1 0 0 0 1 0
+box 0 -40 2132 1016
+use cla4_simd_cell cla1
+timestamp 1700000000
+transform 1 0 2300 0 1 0
+box 0 -40 2132 1016
+use carry_gate carry_gate0
+timestamp 1794337402
+transform 1 0 2100 0 1 1100
+box -16 -47 212 41
+<< labels >>
+flabel metal1 s 48 540 52 544 0 FreeSans 80 0 0 0 CIN0
+port 1 nsew
+flabel metal2 s 199 1000 203 1004 0 FreeSans 80 0 0 0 A0
+port 2 nsew
+flabel metal2 s 439 1000 443 1004 0 FreeSans 80 0 0 0 B0
+port 3 nsew
+flabel metal2 s 679 1000 683 1004 0 FreeSans 80 0 0 0 A1
+port 4 nsew
+flabel metal2 s 919 1000 923 1004 0 FreeSans 80 0 0 0 B1
+port 5 nsew
+flabel metal2 s 1159 1000 1163 1004 0 FreeSans 80 0 0 0 A2
+port 6 nsew
+flabel metal2 s 1399 1000 1403 1004 0 FreeSans 80 0 0 0 B2
+port 7 nsew
+flabel metal2 s 1639 1000 1643 1004 0 FreeSans 80 0 0 0 A3
+port 8 nsew
+flabel metal2 s 1879 1000 1883 1004 0 FreeSans 80 0 0 0 B3
+port 9 nsew
+flabel metal2 s 2499 1000 2503 1004 0 FreeSans 80 0 0 0 A4
+port 10 nsew
+flabel metal2 s 2739 1000 2743 1004 0 FreeSans 80 0 0 0 B4
+port 11 nsew
+flabel metal2 s 2979 1000 2983 1004 0 FreeSans 80 0 0 0 A5
+port 12 nsew
+flabel metal2 s 3219 1000 3223 1004 0 FreeSans 80 0 0 0 B5
+port 13 nsew
+flabel metal2 s 3459 1000 3463 1004 0 FreeSans 80 0 0 0 A6
+port 14 nsew
+flabel metal2 s 3699 1000 3703 1004 0 FreeSans 80 0 0 0 B6
+port 15 nsew
+flabel metal2 s 3939 1000 3943 1004 0 FreeSans 80 0 0 0 A7
+port 16 nsew
+flabel metal2 s 4179 1000 4183 1004 0 FreeSans 80 0 0 0 B7
+port 17 nsew
+flabel metal1 s 2092 1097 2096 1101 0 FreeSans 80 0 0 0 SIMD_MODE
+port 18 nsew
+flabel metal2 s 28 1012 32 1016 0 FreeSans 80 0 0 0 CLK
+port 19 nsew
+flabel metal2 s 402 -24 406 -20 0 FreeSans 80 0 0 0 S0
+port 20 nsew
+flabel metal2 s 642 -24 646 -20 0 FreeSans 80 0 0 0 S1
+port 21 nsew
+flabel metal2 s 882 -24 886 -20 0 FreeSans 80 0 0 0 S2
+port 22 nsew
+flabel metal2 s 1122 -24 1126 -20 0 FreeSans 80 0 0 0 S3
+port 23 nsew
+flabel metal2 s 2702 -24 2706 -20 0 FreeSans 80 0 0 0 S4
+port 24 nsew
+flabel metal2 s 2942 -24 2946 -20 0 FreeSans 80 0 0 0 S5
+port 25 nsew
+flabel metal2 s 3182 -24 3186 -20 0 FreeSans 80 0 0 0 S6
+port 26 nsew
+flabel metal2 s 3422 -24 3426 -20 0 FreeSans 80 0 0 0 S7
+port 27 nsew
+flabel metal2 s 1362 -24 1366 -20 0 FreeSans 80 0 0 0 COUT0
+port 28 nsew
+flabel metal2 s 3662 -24 3666 -20 0 FreeSans 80 0 0 0 COUT8
+port 29 nsew
+flabel metal2 s 0 1012 8 1016 0 FreeSans 80 0 0 0 vdd
+port 30 nsew
+flabel metal2 s 14 1012 22 1016 0 FreeSans 80 0 0 0 gnd
+port 31 nsew
+flabel metal2 s 2300 1012 2308 1016 0 FreeSans 80 0 0 0 vdd
+port 30 nsew
+flabel metal2 s 2314 1012 2322 1016 0 FreeSans 80 0 0 0 gnd
+port 31 nsew
+flabel metal1 s 2084 1136 2132 1141 0 FreeSans 80 0 0 0 vdd
+port 30 nsew
+flabel metal1 s 2084 1076 2132 1080 0 FreeSans 80 0 0 0 gnd
+port 31 nsew
+flabel metal2 s 2328 1012 2332 1016 0 FreeSans 80 0 0 0 CLK
+port 19 nsew
+rlabel metal1 56 124 60 128 1 CARRY_LO
+rlabel metal1 2189 1098 2193 1102 1 CARRY_LO
+rlabel metal1 2304 1097 2308 1101 1 CARRY_HI
+rlabel metal1 2348 540 2352 544 1 CARRY_HI
+<< end >>

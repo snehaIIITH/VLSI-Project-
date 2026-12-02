@@ -1,0 +1,112 @@
+magic
+tech scmos
+timestamp 1794434907
+<< nwell >>
+rect -71 36 -27 37
+rect 32 36 73 37
+rect -76 3 -27 36
+rect -16 3 73 36
+<< ntransistor >>
+rect -53 -16 -51 -6
+rect 6 -16 8 -6
+rect 47 -16 49 -6
+<< ptransistor >>
+rect -53 10 -51 30
+rect 6 10 8 30
+rect 47 10 49 30
+<< ndiffusion >>
+rect -62 -16 -60 -6
+rect -56 -16 -53 -6
+rect -51 -16 -48 -6
+rect -44 -16 -42 -6
+rect -3 -16 -1 -6
+rect 3 -16 6 -6
+rect 8 -16 11 -6
+rect 15 -16 17 -6
+rect 38 -16 40 -6
+rect 44 -16 47 -6
+rect 49 -16 52 -6
+rect 56 -16 58 -6
+<< pdiffusion >>
+rect -67 14 -64 30
+rect -59 14 -53 30
+rect -67 10 -53 14
+rect -51 25 -37 30
+rect -51 10 -48 25
+rect -44 10 -37 25
+rect -8 14 -5 30
+rect 0 14 6 30
+rect -8 10 6 14
+rect 8 25 22 30
+rect 8 10 11 25
+rect 15 10 22 25
+rect 33 14 36 30
+rect 41 14 47 30
+rect 33 10 47 14
+rect 49 25 63 30
+rect 49 10 52 25
+rect 56 10 63 25
+<< ndcontact >>
+rect -60 -16 -56 -6
+rect -48 -16 -44 -6
+rect -1 -16 3 -6
+rect 11 -16 15 -6
+rect 40 -16 44 -6
+rect 52 -16 56 -6
+<< pdcontact >>
+rect -64 14 -59 30
+rect -48 10 -44 25
+rect -5 14 0 30
+rect 11 10 15 25
+rect 36 14 41 30
+rect 52 10 56 25
+<< polysilicon >>
+rect -53 30 -51 33
+rect 6 30 8 33
+rect 47 30 49 33
+rect -53 -6 -51 10
+rect 6 -6 8 10
+rect 47 -6 49 10
+rect -53 -19 -51 -16
+rect 6 -19 8 -16
+rect 47 -19 49 -16
+<< polycontact >>
+rect -57 -3 -53 1
+rect 2 -3 6 1
+rect 43 -3 47 1
+<< metal1 >>
+rect -76 36 -27 41
+rect -24 37 0 40
+rect -64 30 -59 36
+rect -48 1 -44 10
+rect -24 1 -21 37
+rect -5 30 0 37
+rect 32 36 73 41
+rect 36 30 41 36
+rect 11 1 15 10
+rect 52 1 56 10
+rect -76 -3 -57 1
+rect -48 -3 -21 1
+rect -8 -3 2 1
+rect 11 -3 43 1
+rect 52 -3 69 1
+rect -76 -26 -73 -3
+rect -48 -6 -44 -3
+rect 11 -6 15 -3
+rect 52 -6 56 -3
+rect -60 -20 -56 -16
+rect -69 -23 -27 -20
+rect -1 -26 3 -16
+rect 40 -20 44 -16
+rect 32 -24 73 -20
+rect -76 -29 3 -26
+<< labels >>
+rlabel metal1 -70 -3 -65 1 1 B
+rlabel metal1 -35 -3 -30 1 1 B'
+rlabel metal1 -4 -3 1 1 1 A
+rlabel metal1 62 -3 67 1 1 S
+rlabel metal1 -76 36 -45 41 5 VDD
+rlabel metal1 32 36 57 41 5 VDD
+rlabel metal1 32 -24 52 -20 1 GND
+rlabel metal1 -69 -23 -47 -20 1 GND
+<< end >>
