@@ -1,0 +1,41 @@
+* PROPAGATE GENERATE TESTBENCH
+
+.include pg.cir
+
+VDD vdd 0 1.8
+
+* A INPUTS
+
+VA0 a0 0 PULSE(0 1.8 0 1n 1n 20n 40n)
+VA1 a1 0 PULSE(0 1.8 0 1n 1n 40n 80n)
+VA2 a2 0 PULSE(0 1.8 0 1n 1n 80n 160n)
+VA3 a3 0 PULSE(0 1.8 0 1n 1n 160n 320n)
+
+* B INPUTS
+
+VB0 b0 0 PULSE(0 1.8 0 1n 1n 320n 640n)
+VB1 b1 0 PULSE(0 1.8 0 1n 1n 640n 1280n)
+VB2 b2 0 PULSE(0 1.8 0 1n 1n 1280n 2560n)
+VB3 b3 0 PULSE(0 1.8 0 1n 1n 2560n 5120n)
+
+* PG GENERATOR
+
+XPG a0 a1 a2 a3 b0 b1 b2 b3 p0 p1 p2 p3 g0 g1 g2 g3 vdd 0 pg_generator
+
+.control
+
+set color0=white
+set color1=black
+
+tran 1n 5120n
+
+set curplottitle="Sneha-Q2-2025102023"
+
+
+plot v(g0) v(g1)+2 v(g2)+4 v(g3)+6 v(p0)+8 v(p1)+10 v(p2)+12 v(p3)+14
+
+
+plot v(a0) v(b0)+2 v(p0)+4 v(g0)+6
+
+.endc
+.end

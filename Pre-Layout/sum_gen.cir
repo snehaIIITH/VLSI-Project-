@@ -1,0 +1,24 @@
+
+* 4-BIT SUM GENERATOR
+* Pins: P0 P1 P2 P3 C0 C1 C2 C3
+*       S0 S1 S2 S3 VDD GND
+
+.include gate.cir
+
+.subckt sum_generator P0 P1 P2 P3 C0 C1 C2 C3 S0 S1 S2 S3 vdd gnd
+
+* GENERATE COMPLEMENTS OF CARRY INPUTS
+
+XIC0 C0 C0B vdd gnd inv
+XIC1 C1 C1B vdd gnd inv
+XIC2 C2 C2B vdd gnd inv
+XIC3 C3 C3B vdd gnd inv
+
+* CPTL XOR IMPLEMENTATION
+
+XXOR0 P0 C0 C0B S0 vdd gnd cptl_xor2
+XXOR1 P1 C1 C1B S1 vdd gnd cptl_xor2
+XXOR2 P2 C2 C2B S2 vdd gnd cptl_xor2
+XXOR3 P3 C3 C3B S3 vdd gnd cptl_xor2
+
+.ends sum_generator

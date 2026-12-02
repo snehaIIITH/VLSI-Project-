@@ -1,0 +1,40 @@
+
+* 4-BIT PROPAGATE GENERATE GENERATOR
+
+* Pins:
+* A0 A1 A2 A3 B0 B1 B2 B3
+* P0 P1 P2 P3 G0 G1 G2 G3 VDD GND
+
+.include gate.cir
+
+.subckt pg_generator A0 A1 A2 A3 B0 B1 B2 B3 P0 P1 P2 P3 G0 G1 G2 G3 vdd gnd
+
+* COMPLEMENTED B INPUTS
+
+XIB0 B0 B0B vdd gnd inv
+XIB1 B1 B1B vdd gnd inv
+XIB2 B2 B2B vdd gnd inv
+XIB3 B3 B3B vdd gnd inv
+
+* P GENERATION USING CPTL XOR
+
+XXOR0 A0 B0 B0B P0 vdd gnd cptl_xor2
+XXOR1 A1 B1 B1B P1 vdd gnd cptl_xor2
+XXOR2 A2 B2 B2B P2 vdd gnd cptl_xor2
+XXOR3 A3 B3 B3B P3 vdd gnd cptl_xor2
+
+* G GENERATION
+
+XNAND0 A0 B0 nG0 vdd gnd nand2
+XNAND1 A1 B1 nG1 vdd gnd nand2
+XNAND2 A2 B2 nG2 vdd gnd nand2
+XNAND3 A3 B3 nG3 vdd gnd nand2
+
+* INVERTERS FOR GENERATE SIGNALS
+
+XG0 nG0 G0 vdd gnd inv
+XG1 nG1 G1 vdd gnd inv
+XG2 nG2 G2 vdd gnd inv
+XG3 nG3 G3 vdd gnd inv
+
+.ends pg_generator

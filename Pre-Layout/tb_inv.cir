@@ -1,0 +1,20 @@
+* INVERTER TESTBENCH
+.include gate.cir
+
+VDD vdd 0 1.8
+VA a 0 PULSE(0 1.8 1n 100p 100p 5n 10n)
+
+X1 a y vdd 0 inv
+
+.control
+set color0=white
+set color1=black
+
+tran 0.1n 20n
+
+set curplottitle="Sneha-Q2-2025102023"
+
+plot v(a)+2 v(y)
+
+.endc
+.end

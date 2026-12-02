@@ -1,0 +1,32 @@
+
+* CMOS D FLIP-FLOP TESTBENCH
+
+.include d_ff_cmos.cir
+
+VDD vdd 0 1.8
+
+* CLOCK INPUT
+
+VCLK clk 0 PULSE(0 1.8 1n 100p 100p 5n 10n)
+
+* DATA INPUT
+
+VD d 0 PULSE(0 1.8 5n 100p 100p 8n 20n)
+
+* D FLIP-FLOP INSTANCE
+
+X1 d clk q qn vdd 0 dff_cmos
+
+.control
+
+set color0=white
+set color1=black
+
+tran 0.1n 40n
+
+set curplottitle="Sneha-Q2-2025102023"
+
+plot v(d)+4 v(clk)+2 v(q) v(qn)-2
+
+.endc
+.end

@@ -1,0 +1,44 @@
+* COMPLETE 4-BIT CLA TESTBENCH
+
+.include gate.cir
+.include pg.cir
+.include carry_gen.cir
+.include sum_gen.cir
+.include cla4.cir
+
+VDD vdd 0 1.8
+
+* A INPUTS
+
+VA0 a0 0 PULSE(0 1.8 0 100p 100p 2n 4n)
+VA1 a1 0 PULSE(0 1.8 0 100p 100p 4n 8n)
+VA2 a2 0 PULSE(0 1.8 0 100p 100p 8n 16n)
+VA3 a3 0 PULSE(0 1.8 0 100p 100p 16n 32n)
+
+* B INPUTS
+
+VB0 b0 0 PULSE(0 1.8 0 100p 100p 32n 64n)
+VB1 b1 0 PULSE(0 1.8 0 100p 100p 64n 128n)
+VB2 b2 0 PULSE(0 1.8 0 100p 100p 128n 256n)
+VB3 b3 0 PULSE(0 1.8 0 100p 100p 256n 512n)
+
+* INITIAL CARRY
+
+VC0 c0 0 0
+
+* FULL CLA INSTANCE
+
+XCLA a0 a1 a2 a3 b0 b1 b2 b3 c0 s0 s1 s2 s3 c4 vdd 0 cla4
+
+.control
+set color0=white
+set color1=black
+
+tran 0.1n 1024n
+
+set curplottitle="Sneha-Q2-2025102023"
+
+plot v(a0)+20 v(a1)+22 v(a2)+24 v(a3)+26 v(b0)+12 v(b1)+14 v(b2)+16 v(b3)+18 v(s0) v(s1)+2 v(s2)+4 v(s3)+6 v(c4)+8
+
+.endc
+.end

@@ -1,0 +1,35 @@
+* POSITIVE EDGE TRIGGERED D FLIP-FLOP TESTBENCH
+
+.include gate.cir
+.include d_ff.cir
+
+.param WN0=180n
+.param LMIN=180n
+.param LAMBDA=90n
+
+VDD vdd 0 1.8
+
+* Clock
+VCLK clk 0 PULSE(0 1.8 2n 100p 100p 5n 10n)
+
+* Complementary clock
+VCLKB clkb 0 PULSE(1.8 0 2n 100p 100p 5n 10n)
+
+* Data input
+VD d 0 PULSE(0 1.8 1n 100p 100p 8n 20n)
+
+* DFF instance
+X1 d clk clkb q qn vdd 0 dff
+
+.control
+set color0=white
+set color1=black
+
+tran 0.1n 42n
+
+set curplottitle="Sneha-Q2-2025102023"
+
+plot v(d)+6 v(clk)+4 v(clkb)+2 v(q) v(qn)-2
+
+.endc
+.end

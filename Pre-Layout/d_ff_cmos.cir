@@ -1,0 +1,50 @@
+
+* CMOS POSITIVE EDGE TRIGGERED D FLIP-FLOP
+* MASTER-SLAVE NAND LATCH IMPLEMENTATION
+
+* Pins: D CLK Q QN VDD GND
+
+.include gate.cir
+
+.subckt dff_cmos D CLK Q QN vdd gnd
+
+* COMPLEMENTARY CLOCK
+
+XCLK_INV CLK CLKB vdd gnd inv
+
+
+* MASTER D LATCH
+* ENABLE = CLKB
+
+
+* Complement of D
+
+XD_INV D DBAR vdd gnd inv
+
+* Input NAND gates
+
+XMN1 D CLKB NM1 vdd gnd nand2
+XMN2 DBAR CLKB NM2 vdd gnd nand2
+
+* Cross-coupled NAND gates
+
+XMN3 NM1 QMB QM vdd gnd nand2
+XMN4 NM2 QM QMB vdd gnd nand2
+
+
+
+* SLAVE D LATCH
+* ENABLE = CLK
+
+
+* Input NAND gates
+
+XSN1 QM CLK NS1 vdd gnd nand2
+XSN2 QMB CLK NS2 vdd gnd nand2
+
+* Cross-coupled NAND gates
+
+XSN3 NS1 QN Q vdd gnd nand2
+XSN4 NS2 Q QN vdd gnd nand2
+
+.ends dff_cmos

@@ -1,0 +1,24 @@
+* NAND3 TESTBENCH
+
+.include gate.cir
+
+VDD vdd 0 1.8
+
+VA a 0 PULSE(0 1.8 0 100p 100p 2n 4n)
+VB b 0 PULSE(0 1.8 0 100p 100p 4n 8n)
+VC c 0 PULSE(0 1.8 0 100p 100p 8n 16n)
+
+X1 a b c y vdd 0 nand3
+
+.control
+set color0=white
+set color1=black
+
+tran 0.1n 32n
+
+set curplottitle="Sneha-Q2-2025102023"
+
+plot v(b)+2 v(a)+4 v(y)-2 v(c)
+
+.endc
+.end

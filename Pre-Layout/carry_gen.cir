@@ -1,0 +1,55 @@
+
+* 4-BIT CARRY LOOKAHEAD GENERATOR
+* Pins: P0 P1 P2 P3 G0 G1 G2 G3 C0
+*       C1 C2 C3 C4 VDD GND
+.include gate.cir
+.subckt carry_generator P0 P1 P2 P3 G0 G1 G2 G3 C0 C1 C2 C3 C4 vdd gnd
+
+* COMPLEMENTS OF GENERATE SIGNALS
+
+XIG0 G0 nG0 vdd gnd inv
+XIG1 G1 nG1 vdd gnd inv
+XIG2 G2 nG2 vdd gnd inv
+XIG3 G3 nG3 vdd gnd inv
+
+* C1 = G0 + P0*C0
+
+XNAND10 P0 C0 nT10 vdd gnd nand2
+
+XNAND11 nG0 nT10 C1 vdd gnd nand2
+
+
+* C2 = G1 + P1*G0 + P1*P0*C0
+
+XNAND20 P1 G0 nT20 vdd gnd nand2
+
+XNAND21 P1 P0 C0 nT21 vdd gnd nand3
+
+XNAND22 nG1 nT20 nT21 C2 vdd gnd nand3
+
+
+* C3 = G2 + P2*G1 + P2*P1*G0 + P2*P1*P0*C0
+
+XNAND30 P2 G1 nT30 vdd gnd nand2
+
+XNAND31 P2 P1 G0 nT31 vdd gnd nand3
+
+XNAND32 P2 P1 P0 C0 nT32 vdd gnd nand4
+
+XNAND33 nG2 nT30 nT31 nT32 C3 vdd gnd nand4
+
+
+* C4 = G3 + P3*G2 + P3*P2*G1
+*      + P3*P2*P1*G0 + P3*P2*P1*P0*C0
+
+XNAND40 P3 G2 nT40 vdd gnd nand2
+
+XNAND41 P3 P2 G1 nT41 vdd gnd nand3
+
+XNAND42 P3 P2 P1 G0 nT42 vdd gnd nand4
+
+XNAND43 P3 P2 P1 P0 C0 nT43 vdd gnd nand5
+
+XNAND44 nG3 nT40 nT41 nT42 nT43 C4 vdd gnd nand5
+
+.ends carry_generator

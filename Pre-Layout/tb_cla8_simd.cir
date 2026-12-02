@@ -1,0 +1,55 @@
+* 8-BIT SIMD-RECONFIGURABLE REGISTERED CLA TESTBENCH
+.include simd_cla8.cir
+
+VDD vdd 0 1.8
+VCLK clk 0 PULSE(0 1.8 1n 100p 100p 4n 8n)
+
+
+VC0 c0 0 0
+VMODE SIMD_MODE 0 PWL(0n 0 32n 0 32.1n 1.8 64n 1.8)
+
+
+VA0 a0 0 1.8
+VA1 a1 0 1.8
+VA2 a2 0 1.8
+VA3 a3 0 1.8
+VA4 a4 0 PWL(0n 0 16n 1.8 32n 1.8)
+VA5 a5 0 PWL(0n 0 16n 1.8 32n 1.8)
+VA6 a6 0 PWL(0n 0 16n 1.8 32n 1.8)
+VA7 a7 0 PWL(0n 0 16n 1.8 32n 0)
+
+VB0 b0 0 1.8
+VB1 b1 0 0
+VB2 b2 0 0
+VB3 b3 0 0
+VB4 b4 0 0
+VB5 b5 0 PWL(0n 0 32n 1.8)
+VB6 b6 0 0
+VB7 b7 0 0
+
+XU0 a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 SIMD_MODE clk s0 s1 s2 s3 s4 s5 s6 s7 cout0 cout8 cin1 vdd 0 cla8_simd
+
+.control
+tran 0.05n 72n
+* 8-bit test: lower carry must reach the upper CLA; 0x0F + 0x01 = 0x10.
+meas tran cin1_8bit FIND v(cin1) AT=12n
+meas tran sum_0f_plus_01 FIND (v(s0)+2*v(s1)+4*v(s2)+8*v(s3)+16*v(s4)+32*v(s5)+64*v(s6)+128*v(s7))/1.8 AT=18n
+* 8-bit overflow: 0xFF + 0x01 = 0x100 (sum=0x00, COUT8=1).
+meas tran sum_ff_plus_01 FIND (v(s0)+2*v(s1)+4*v(s2)+8*v(s3)+16*v(s4)+32*v(s5)+64*v(s6)+128*v(s7))/1.8 AT=26n
+meas tran cout8_overflow FIND v(cout8) AT=26n
+* Dual 4-bit: lower 0xF+1 gives carry 1, but CIN1 stays 0;
+* upper 0x7+2 gives 0x9 independently. Combined registered sum=0x90.
+meas tran cin1_dual FIND v(cin1) AT=44n
+meas tran dual_sum FIND (v(s0)+2*v(s1)+4*v(s2)+8*v(s3)+16*v(s4)+32*v(s5)+64*v(s6)+128*v(s7))/1.8 AT=50n
+meas tran cout0_dual FIND v(cout0) AT=50n
+meas tran cout8_dual FIND v(cout8) AT=50n
+
+
+set curplottitle="Sneha-P2-Q2-2025102023-simd"
+plot v(simd_mode) v(cout0)+2 v(cin1)+4
+
+set curplottitle="Eshanvi-P2Q2-2025102023"
+plot v(clk) v(s0)+2 v(s1)+4 v(s2)+6 v(s3)+8 v(s4)+10 v(s5)+12 v(s6)+14 v(s7)+16 v(cout0)+18 v(cout8)+20
+
+.endc
+.end

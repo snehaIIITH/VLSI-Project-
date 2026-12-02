@@ -1,0 +1,27 @@
+* NAND5 TESTBENCH
+
+.include gate.cir
+
+VDD vdd 0 1.8
+
+VA a 0 PULSE(0 1.8 0 100p 100p 2n 4n)
+VB b 0 PULSE(0 1.8 0 100p 100p 4n 8n)
+VC c 0 PULSE(0 1.8 0 100p 100p 8n 16n)
+VD d 0 PULSE(0 1.8 0 100p 100p 16n 32n)
+VE e 0 PULSE(0 1.8 0 100p 100p 32n 64n)
+
+X1 a b c d e y vdd 0 nand5
+
+.control
+set color0=white
+set color1=black
+set color7=blue
+
+tran 0.1n 128n
+
+set curplottitle="Sneha-Q2-2025102023"
+
+plot v(e)+2 v(d)+4 v(c)+6 v(b)+8 v(a)+10 v(y)
+
+.endc
+.end

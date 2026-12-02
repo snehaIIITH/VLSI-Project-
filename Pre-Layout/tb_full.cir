@@ -1,0 +1,79 @@
+
+* REGISTERED 4-BIT CLA ADDER TESTBENCH
+
+.include full.cir
+
+VDD vdd 0 1.8
+
+
+
+
+VCLK clk 0 PULSE(0 1.8 1n 100p 100p 10n 20n)
+
+
+
+* A INPUTS
+
+
+VA0 a0 0 PULSE(0 1.8 6n 100p 100p 20n 40n)
+
+VA1 a1 0 PULSE(0 1.8 26n 100p 100p 40n 80n)
+
+VA2 a2 0 PULSE(0 1.8 66n 100p 100p 80n 160n)
+
+VA3 a3 0 PULSE(0 1.8 146n 100p 100p 160n 320n)
+
+
+
+* B INPUTS
+
+
+VB0 b0 0 PULSE(0 1.8 306n 100p 100p 320n 640n)
+
+VB1 b1 0 PULSE(0 1.8 626n 100p 100p 640n 1280n)
+
+VB2 b2 0 PULSE(0 1.8 1266n 100p 100p 1280n 2560n)
+
+VB3 b3 0 PULSE(0 1.8 2546n 100p 100p 2560n 5120n)
+
+
+
+* INITIAL CARRY
+
+
+VC0 c0 0 0
+
+
+
+* COMPLETE REGISTERED CLA INSTANCE
+
+
+X1 a0 a1 a2 a3 b0 b1 b2 b3 c0 clk s0 s1 s2 s3 c4 vdd 0 cla4_registered
+
+
+
+* SIMULATION
+
+
+.control
+
+set color0=white
+set color1=black
+
+tran 0.1n 5140n
+
+set curplottitle="Sneha-Q2-2025102023"
+
+* INPUT WAVEFORMS
+
+plot v(clk) v(a0)+2 v(a1)+4 v(a2)+6 v(a3)+8
+
+plot v(b0) v(b1)+2 v(b2)+4 v(b3)+6
+
+* REGISTERED OUTPUT WAVEFORMS
+
+plot v(s0) v(s1)+2 v(s2)+4 v(s3)+6 v(c4)+8
+
+.endc
+
+.end

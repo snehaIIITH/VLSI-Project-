@@ -1,0 +1,154 @@
+
+.include gate.cir
+.include d_ff.cir
+
+.option scale=1
+.temp 27
+.param SUPPLY=1.8
+.param TCEDGE=5.025n
+.param TSETUP_TEST=2n
+.param THOLD_TEST=2n
+
+VDD vdd 0 {SUPPLY}
+VCLK  CLK  0 PULSE(0 {SUPPLY} 5n 50p 50p 4.9n 10n)
+VNCLK nCLK 0 PULSE({SUPPLY} 0 5n 50p 50p 4.9n 10n)
+
+* D rises before the active edge and falls after it; both transitions are 50 ps.
+VD D 0 PWL(0 0
++ {TCEDGE-TSETUP_TEST-25p} 0
++ {TCEDGE-TSETUP_TEST+25p} {SUPPLY}
++ {TCEDGE+THOLD_TEST-25p} {SUPPLY}
++ {TCEDGE+THOLD_TEST+25p} 0
++ 12n 0)
+
+
+XDFF D CLK nCLK Q QB vdd 0 dff
+
+
+
+* OUTPUT LOADS 
+CLQ  Q  0 10f
+CLQB QB 0 10f
+
+* INITIAL CONDITIONS (D=0 start-up state, avoids undefined latch state)
+.ic v(xdff.m1)=0 v(xdff.m2)=1.8 v(xdff.m2_b)=0 v(xdff.s1)=1.8 v(Q)=0 v(QB)=1.8
+
+.control
+set numdgt=8
+
+
+set setup_min = none
+set setup_found = 0
+set setup_locked = 0
+foreach setup_trial 2000ps 1950ps 1900ps 1850ps 1800ps 1750ps 1700ps 1650ps 1600ps 1550ps 1500ps 1450ps 1400ps 1350ps 1300ps 1250ps 1200ps 1150ps 1100ps 1050ps 1000ps 950ps 900ps 850ps 800ps 750ps 700ps 650ps 600ps 550ps 500ps 450ps 400ps 350ps 300ps 250ps 200ps 150ps 100ps 50ps 0ps
+  alterparam TSETUP_TEST = $setup_trial
+  alterparam THOLD_TEST = 2n
+  reset
+  tran 10p 12n
+  meas tran q_setup_sample FIND v(Q) AT=8.5n
+  if q_setup_sample gt 0.9
+    if $setup_locked eq 0
+      set setup_min = $setup_trial
+      set setup_found = 1
+    end
+    echo setup $setup_trial PASS
+  else
+    set setup_locked = 1
+    echo setup $setup_trial FAIL
+  end
+end
+
+echo
+echo "Smallest passing setup candidate (s): $setup_min"
+
+
+set hold_min = none
+set hold_found = 0
+set hold_locked = 0
+foreach hold_trial 1000ps 950ps 900ps 850ps 800ps 750ps 700ps 650ps 600ps 550ps 500ps 450ps 400ps 350ps 300ps 250ps 200ps 150ps 100ps 50ps 0ps
+  alterparam TSETUP_TEST = 2n
+  alterparam THOLD_TEST = $hold_trial
+  reset
+  tran 10p 12n
+  meas tran q_hold_sample FIND v(Q) AT=8.5n
+  if q_hold_sample gt 0.9
+    if $hold_locked eq 0
+      set hold_min = $hold_trial
+      set hold_found = 1
+    end
+    echo hold $hold_trial PASS
+  else
+    set hold_locked = 1
+    echo hold $hold_trial FAIL
+  end
+end
+
+echo
+echo "Smallest passing hold candidate (s): $hold_min"
+
+
+if $setup_found eq 1
+  alterparam TSETUP_TEST = $setup_min
+  alterparam THOLD_TEST = 2n
+  reset
+  tran 10p 12n
+  meas tran t_clk_setup WHEN v(CLK)=0.9 RISE=1
+  meas tran t_d_setup WHEN v(D)=0.9 RISE=1
+  meas tran t_q_setup WHEN v(Q)=0.9 RISE=1
+  let setup_measured = t_clk_setup-t_d_setup
+  let c2q_at_setup = t_q_setup-t_clk_setup
+  meas tran q_setup_final FIND v(Q) AT=8.5n
+  set curplottitle="Minimum passing setup, pre-layout DFF"
+  plot v(CLK)+4 v(D)+2 v(Q)
+  echo "Measured setup (ns), Q sample (V), clock-to-Q at this setup (ps):"
+  let setup_measured_ns = setup_measured/1e-9
+  let c2q_at_setup_ps = c2q_at_setup/1e-12
+  print setup_measured_ns q_setup_final c2q_at_setup_ps
+else
+  echo "No setup candidate passed - check the netlist before reading results."
+end
+
+if $hold_found eq 1
+  alterparam TSETUP_TEST = 2n
+  alterparam THOLD_TEST = $hold_min
+  reset
+  tran 10p 12n
+  meas tran t_clk_hold WHEN v(CLK)=0.9 RISE=1
+  meas tran t_d_hold WHEN v(D)=0.9 FALL=1
+  let hold_measured = t_d_hold-t_clk_hold
+  meas tran q_hold_final FIND v(Q) AT=8.5n
+  set curplottitle="Minimum passing hold, pre-layout DFF"
+  plot v(CLK)+4 v(D)+2 v(Q)
+  echo "Measured hold (ns), Q sample (V):"
+  let hold_measured_ns = hold_measured/1e-9
+  print hold_measured_ns q_hold_final
+else
+  echo "No hold candidate passed - check the netlist before reading results."
+end
+
+
+alterparam TSETUP_TEST = 2n
+alterparam THOLD_TEST = 2n
+reset
+tran 10p 20n
+meas tran t_clk_r1 WHEN v(CLK)=0.9 RISE=1
+meas tran t_q_r    WHEN v(Q)=0.9 RISE=1
+meas tran t_clk_r2 WHEN v(CLK)=0.9 RISE=2
+meas tran t_q_f    WHEN v(Q)=0.9 FALL=1
+let t_c2q_lh = t_q_r-t_clk_r1
+let t_c2q_hl = t_q_f-t_clk_r2
+let t_c2q_lh_ps = t_c2q_lh/1e-12
+let t_c2q_hl_ps = t_c2q_hl/1e-12
+let t_c2q_avg_ps = (t_c2q_lh_ps+t_c2q_hl_ps)/2
+if t_c2q_hl_ps > t_c2q_lh_ps
+  let t_c2q_max_ps = t_c2q_hl_ps
+else
+  let t_c2q_max_ps = t_c2q_lh_ps
+end
+set curplottitle="Clock-to-Q delay, pre-layout DFF"
+plot v(CLK)+4 v(D)+2 v(Q)
+echo "Clock-to-Q (ps): rising Q, falling Q, average, worst case:"
+print t_c2q_lh_ps t_c2q_hl_ps t_c2q_avg_ps t_c2q_max_ps
+
+.endc
+.end

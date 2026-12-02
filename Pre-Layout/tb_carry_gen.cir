@@ -1,0 +1,47 @@
+* 4-BIT CARRY LOOKAHEAD GENERATOR TESTBENCH
+
+.include carry_gen.cir
+
+VDD vdd 0 1.8
+
+* PROPAGATE INPUTS
+
+VP0 p0 0 PULSE(0 1.8 0 1n 1n 20n 40n)
+VP1 p1 0 PULSE(0 1.8 0 1n 1n 40n 80n)
+VP2 p2 0 PULSE(0 1.8 0 1n 1n 80n 160n)
+VP3 p3 0 PULSE(0 1.8 0 1n 1n 160n 320n)
+
+* GENERATE INPUTS
+
+VG0 g0 0 PULSE(0 1.8 0 1n 1n 320n 640n)
+VG1 g1 0 PULSE(0 1.8 0 1n 1n 640n 1280n)
+VG2 g2 0 PULSE(0 1.8 0 1n 1n 1280n 2560n)
+VG3 g3 0 PULSE(0 1.8 0 1n 1n 2560n 5120n)
+
+* INITIAL CARRY INPUT
+
+VC0 c0 0 PULSE(0 1.8 0 1n 1n 10n 20n)
+
+* CARRY GENERATOR INSTANCE
+
+XCG p0 p1 p2 p3 g0 g1 g2 g3 c0 c1 c2 c3 c4 vdd 0 carry_generator
+
+.control
+
+set color0=white
+set color1=black
+
+tran 1n 5120n
+
+set curplottitle="Sneha-Q2-2025102023"
+
+* PLOT 1: ALL CARRY OUTPUTS AND INPUTS
+
+plot v(c0) v(c1)+2 v(c2)+4 v(c3)+6 v(c4)+8 v(p0)+10 v(p1)+12 v(p2)+14 v(p3)+16 v(g0)+18 v(g1)+20 v(g2)+22 v(g3)+24
+
+* PLOT 2: VERIFY C1
+
+plot v(g0) v(p0)+2 v(c0)+4 v(c1)+6
+
+.endc
+.end

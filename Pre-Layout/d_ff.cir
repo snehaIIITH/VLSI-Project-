@@ -1,0 +1,36 @@
+* OPTIMIZED POSITIVE EDGE TRIGGERED D FLIP-FLOP
+* Pins: D CLK CLKB Q QN VDD GND
+.include gate.cir
+.subckt dff D CLK CLKB Q QN vdd gnd
+
+* MASTER LATCH 
+
+* Input pass transistor
+M_MIN m1 CLKB D gnd CMOSN W={WN0} L={LMIN} AD={5*WN0*LAMBDA} AS={5*WN0*LAMBDA} PD={10*LAMBDA+2*WN0} PS={10*LAMBDA+2*WN0}
+
+* Forward inverter
+XM_INV m1 m2 vdd gnd inv
+
+* Feedback inverter
+XM_FBI m2 m2_b vdd gnd inv
+
+* Feedback pass transistor
+M_MFB m1 CLK m2_b gnd CMOSN W={WN0} L={LMIN} AD={5*WN0*LAMBDA} AS={5*WN0*LAMBDA} PD={10*LAMBDA+2*WN0} PS={10*LAMBDA+2*WN0}
+
+
+* SLAVE LATCH
+
+* Input pass transistor
+M_SIN s1 CLK m2 gnd CMOSN W={WN0} L={LMIN} AD={5*WN0*LAMBDA} AS={5*WN0*LAMBDA} PD={10*LAMBDA+2*WN0} PS={10*LAMBDA+2*WN0}
+
+* Forward inverter
+XS_INV s1 Q vdd gnd inv
+
+* Feedback inverter
+XS_FBI Q QN vdd gnd inv
+
+* Feedback pass transistor
+M_SFB s1 CLKB QN gnd CMOSN W={WN0} L={LMIN} AD={5*WN0*LAMBDA} AS={5*WN0*LAMBDA} PD={10*LAMBDA+2*WN0} PS={10*LAMBDA+2*WN0}
+
+.ends dff
+
