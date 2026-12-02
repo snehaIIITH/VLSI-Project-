@@ -1,0 +1,56 @@
+* 2-INPUT CMOS NAND GATE - POST LAYOUT SIMULATION
+* 
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+.temp 27
+
+.param SUPPLY=1.8
+
+ 
+VDD vdd 0 {SUPPLY}
+
+* INPUT SIGNALS 
+VA A 0 PULSE(0 1.8 0 50p 50p 2n 4n)
+VB B 0 PULSE(0 1.8 0 50p 50p 4n 8n)
+
+* PMOS TRANSISTORS 
+M1000 Y B vdd vdd CMOSP W=20 L=2
+M1002 Y A vdd vdd CMOSP W=20 L=2
+
+* NMOS TRANSISTORS 
+M1001 Y B X 0 CMOSN W=20 L=2
+M1003 X A 0 0 CMOSN W=20 L=2
+
+* PARASITIC CAPACITANCES 
+C1  B   vdd 0.18fF
+C2  Y   vdd 0.11fF
+C3  vdd A   0.08fF
+C4  vdd B   0.08fF
+C5  A   vdd 0.18fF
+C6  vdd Y   0.10fF
+C7  Y   B   0.23fF
+C11 B   0   0.08fF
+C12 A   0   0.13fF
+C13 vdd 0   1.93fF
+
+* TRANSIENT ANALYSIS 
+.control
+tran 10p 16n
+
+* SET PLOT TITLE
+set curplottitle="Sneha-Q5-2025102023"
+
+* WAVEFORM SETTINGS 
+set color0=white
+set color1=black
+set color2=red
+set color3=green
+set color4=blue
+
+* PLOT 
+plot v(A)+4 v(B)+2 v(Y)
+.endc
+
+.end

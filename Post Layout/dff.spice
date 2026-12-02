@@ -1,0 +1,106 @@
+* PASS-TRANSISTOR D FLIP-FLOP - POST LAYOUT SIMULATION
+
+.include TSMC_180nm.txt
+
+.option scale=1
+.temp 27
+
+.param SUPPLY=1.8
+
+
+VDD vdd 0 {SUPPLY}
+
+VCLK  CLK  0 PULSE(0 {SUPPLY} 1n 50p 50p 1.95n 4n)
+VNCLK nCLK 0 PULSE({SUPPLY} 0 1n 50p 50p 1.95n 4n)
+
+VD D 0 PULSE(0 {SUPPLY} 2n 50p 50p 7.95n 16n)
+
+
+* MASTER LATCH
+* T1: input pass transistor (gate = nCLK)
+M1000 na nCLK D 0 CMOSN W=0.9u L=0.18u AD=1.296p PD=6.48u AS=0.648p PS=3.24u
+* I1: inverter na -> nb
+M1003 nb na vdd vdd CMOSP W=1.8u L=0.18u AD=0.972p PD=4.68u AS=0p PS=0u
+M1009 nb na 0 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+* I2: feedback inverter nb -> nn1
+M1008 nn1 nb vdd vdd CMOSP W=1.8u L=0.18u AD=0.972p PD=4.68u AS=0p PS=0u
+M1002 nn1 nb 0 0 CMOSN W=0.9u L=0.18u AD=1.134p PD=6.12u AS=1.944p PS=11.52u
+* T3: feedback pass transistor (gate = CLK)
+M1007 na CLK nn1 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+
+* TRANSFER PASS TRANSISTOR (gate = CLK)
+M1005 nc CLK nb 0 CMOSN W=0.9u L=0.18u AD=1.296p PD=6.48u AS=1.134p PS=6.12u
+
+* SLAVE LATCH
+* I3: inverter nc -> Q
+M1001 Q nc vdd vdd CMOSP W=1.8u L=0.18u AD=0.972p PD=4.68u AS=3.888p PS=18.72u
+M1010 Q nc 0 0 CMOSN W=0.9u L=0.18u AD=0.486p PD=2.88u AS=0p PS=0u
+* I4: inverter Q -> QB
+M1004 QB Q vdd vdd CMOSP W=1.8u L=0.18u AD=0.972p PD=4.68u AS=0p PS=0u
+M1006 QB Q 0 0 CMOSN W=0.9u L=0.18u AD=1.134p PD=6.12u AS=0p PS=0u
+* T4: feedback pass transistor (gate = nCLK)
+M1011 QB nCLK nc 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+
+* EXTRACTED PARASITIC CAPACITANCES
+C0 CLK nc 0.17f
+C1 nn1 vdd 1.03f
+C2 nCLK QB 0.70f
+C3 QB 0 0.07f
+C4 nCLK nb 0.93f
+C5 nCLK na 0.19f
+C6 nb 0 0.15f
+C7 na nb 1.17f
+C8 na 0 0.04f
+C9 QB vdd 0.50f
+C10 vdd nb 1.71f
+C11 vdd na 1.10f
+C12 QB nc 0.39f
+C13 nCLK nc 0.19f
+C14 nc 0 0.04f
+C15 D nCLK 0.03f
+C16 nn1 CLK 0.23f
+C17 vdd nc 1.15f
+C18 Q 0 0.11f
+C19 vdd Q 1.25f
+C20 nb CLK 0.26f
+C21 na CLK 0.41f
+C22 Q nc 0.27f
+C23 nn1 0 0.15f
+C24 nn1 na 0.19f
+C25 vdd CLK 0.94f
+C27 D 0 0.04f
+C28 nCLK 0 1.11f
+C29 QB 0 0.31f
+C30 nn1 0 0.33f
+C31 Q 0 0.43f
+C32 nc 0 1.05f
+C33 nb 0 0.62f
+C34 na 0 1.35f
+C35 vdd 0 2.71f
+
+* OUTPUT LOADS
+CLQ  Q  0 10f
+CLQB QB 0 10f
+
+* INITIAL CONDITIONS 
+.ic v(na)=0 v(nb)=1.8 v(nn1)=0 v(nc)=1.8 v(Q)=0 v(QB)=1.8
+
+.control
+
+tran 10p 20n
+
+meas tran tpd_clk_q_rise trig v(CLK) val=0.9 rise=2 targ v(Q) val=0.9 rise=1
+meas tran tpd_clk_q_fall trig v(CLK) val=0.9 rise=4 targ v(Q) val=0.9 fall=1
+
+set curplottitle="eshanvi 2025112008 d_ff"
+
+set color2=red
+set color3=green
+set color4=yellow
+set color5=blue
+
+plot v(CLK)+6 v(D)+4 v(Q)+2 v(QB)
+
+.endc
+
+.end

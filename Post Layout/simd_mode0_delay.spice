@@ -1,0 +1,41 @@
+.include q4_topologies.spice
+
+VSIMD SIMD_MODE 0 0
+VDD vdd 0 {SUPPLY}
+VCLK CLK 0 PULSE(0 {SUPPLY} 0.5n 50p 50p 4.5n 10n)
+VCIN CIN0 0 PWL(0 0 5n 0 5.05n {SUPPLY} 15n {SUPPLY} 15.05n 0 22n 0)
+VA0 A0 0 {SUPPLY}
+VB0 B0 0 0
+VA1 A1 0 {SUPPLY}
+VB1 B1 0 0
+VA2 A2 0 {SUPPLY}
+VB2 B2 0 0
+VA3 A3 0 {SUPPLY}
+VB3 B3 0 0
+VA4 A4 0 {SUPPLY}
+VB4 B4 0 0
+VA5 A5 0 {SUPPLY}
+VB5 B5 0 0
+VA6 A6 0 {SUPPLY}
+VB6 B6 0 0
+VA7 A7 0 {SUPPLY}
+VB7 B7 0 0
+
+Xdut CIN0 A0 B0 A1 B1 A2 B2 A3 B3 A4 B4 A5 B5 A6 B6 A7 B7 SIMD_MODE CLK S0 S1 S2 S3 S4 S5 S6 S7 COUT0 COUT8 vdd 0 cla8_simd_q4
+
+.control
+set numdgt=10
+tran 5p 22n
+meas tran a7_q_pre FIND v(xdut.xcla1.ar3) AT=4n
+meas tran b7_q_pre FIND v(xdut.xcla1.br3) AT=4n
+* Cin rises: S7 falls. Cin falls: S7 rises.
+* S7 node before its output register to exclude clock wait from tpd.
+meas tran tpd_phl TRIG v(CIN0) VAL=0.9 RISE=1 TD=4n TARG v(xdut.xcla1.s3_comb) VAL=0.9 FALL=1 TD=4n
+meas tran tpd_plh TRIG v(CIN0) VAL=0.9 FALL=1 TD=10n TARG v(xdut.xcla1.s3_comb) VAL=0.9 RISE=1 TD=10n
+let tpd_worst = tpd_phl
+if tpd_plh > tpd_worst
+  let tpd_worst = tpd_plh
+end
+print tpd_phl tpd_plh tpd_worst
+.endc
+.end

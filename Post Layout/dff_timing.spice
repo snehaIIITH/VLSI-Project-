@@ -1,0 +1,162 @@
+* POST-LAYOUT MINIMUM SETUP AND HOLD CHARACTERIZATION
+
+
+.include TSMC_180nm.txt
+.option scale=1
+.temp 27
+.param SUPPLY=1.8
+.param TCEDGE=5.025n
+.param TSETUP_TEST=2n
+.param THOLD_TEST=2n
+
+VDD vdd 0 {SUPPLY}
+VCLK  CLK  0 PULSE(0 {SUPPLY} 5n 50p 50p 4.9n 10n)
+VNCLK nCLK 0 PULSE({SUPPLY} 0 5n 50p 50p 4.9n 10n)
+
+* D rises before the active edge and falls after it; both transitions are 50 ps.
+VD D 0 PWL(0 0
++ {TCEDGE-TSETUP_TEST-25p} 0
++ {TCEDGE-TSETUP_TEST+25p} {SUPPLY}
++ {TCEDGE+THOLD_TEST-25p} {SUPPLY}
++ {TCEDGE+THOLD_TEST+25p} 0
++ 12n 0)
+
+* MASTER LATCH
+* T1: input pass transistor (gate = nCLK)
+M1000 na nCLK D 0 CMOSN W=0.9u L=0.18u AD=1.296p PD=6.48u AS=0.648p PS=3.24u
+* I1: inverter na -> nb
+M1003 nb na vdd vdd CMOSP W=1.8u L=0.18u AD=0.972p PD=4.68u AS=0p PS=0u
+M1009 nb na 0 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+* I2: feedback inverter nb -> nn1
+M1008 nn1 nb vdd vdd CMOSP W=1.8u L=0.18u AD=0.972p PD=4.68u AS=0p PS=0u
+M1002 nn1 nb 0 0 CMOSN W=0.9u L=0.18u AD=1.134p PD=6.12u AS=1.944p PS=11.52u
+* T3: feedback pass transistor (gate = CLK)
+M1007 na CLK nn1 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+
+* TRANSFER PASS TRANSISTOR (gate = CLK)
+M1005 nc CLK nb 0 CMOSN W=0.9u L=0.18u AD=1.296p PD=6.48u AS=1.134p PS=6.12u
+
+* SLAVE LATCH
+* I3: inverter nc -> Q
+M1001 Q nc vdd vdd CMOSP W=1.8u L=0.18u AD=0.972p PD=4.68u AS=3.888p PS=18.72u
+M1010 Q nc 0 0 CMOSN W=0.9u L=0.18u AD=0.486p PD=2.88u AS=0p PS=0u
+* I4: inverter Q -> QB
+M1004 QB Q vdd vdd CMOSP W=1.8u L=0.18u AD=0.972p PD=4.68u AS=0p PS=0u
+M1006 QB Q 0 0 CMOSN W=0.9u L=0.18u AD=1.134p PD=6.12u AS=0p PS=0u
+* T4: feedback pass transistor (gate = nCLK)
+M1011 QB nCLK nc 0 CMOSN W=0.9u L=0.18u AD=0p PD=0u AS=0p PS=0u
+
+* EXTRACTED PARASITIC CAPACITANCES
+C0 CLK nc 0.17f
+C1 nn1 vdd 1.03f
+C2 nCLK QB 0.70f
+C3 QB 0 0.07f
+C4 nCLK nb 0.93f
+C5 nCLK na 0.19f
+C6 nb 0 0.15f
+C7 na nb 1.17f
+C8 na 0 0.04f
+C9 QB vdd 0.50f
+C10 vdd nb 1.71f
+C11 vdd na 1.10f
+C12 QB nc 0.39f
+C13 nCLK nc 0.19f
+C14 nc 0 0.04f
+C15 D nCLK 0.03f
+C16 nn1 CLK 0.23f
+C17 vdd nc 1.15f
+C18 Q 0 0.11f
+C19 vdd Q 1.25f
+C20 nb CLK 0.26f
+C21 na CLK 0.41f
+C22 Q nc 0.27f
+C23 nn1 0 0.15f
+C24 nn1 na 0.19f
+C25 vdd CLK 0.94f
+C27 D 0 0.04f
+C28 nCLK 0 1.11f
+C29 QB 0 0.31f
+C30 nn1 0 0.33f
+C31 Q 0 0.43f
+C32 nc 0 1.05f
+C33 nb 0 0.62f
+C34 na 0 1.35f
+C35 vdd 0 2.71f
+
+* OUTPUT LOADS
+CLQ  Q  0 10f
+CLQB QB 0 10f
+
+* INITIAL CONDITIONS (D=0 start-up state, avoids undefined latch state)
+.ic v(na)=0 v(nb)=1.8 v(nn1)=0 v(nc)=1.8 v(Q)=0 v(QB)=1.8
+
+.control
+set numdgt=8
+
+set setup_min = none
+foreach setup_trial 2000ps 1950ps 1900ps 1850ps 1800ps 1750ps 1700ps 1650ps 1600ps 1550ps 1500ps 1450ps 1400ps 1350ps 1300ps 1250ps 1200ps 1150ps 1100ps 1050ps 1000ps 950ps 900ps 850ps 800ps 750ps 700ps 650ps 600ps 550ps 500ps 450ps 400ps 350ps 300ps 250ps 200ps 150ps 100ps 50ps 0ps
+  alterparam TSETUP_TEST = $setup_trial
+  alterparam THOLD_TEST = 2n
+  reset
+  tran 10p 12n
+  meas tran q_setup_sample FIND v(Q) AT=8.5n
+  if q_setup_sample gt 0.9
+    set setup_min = $setup_trial
+    echo setup $setup_trial PASS
+  else
+    echo setup $setup_trial FAIL
+  end
+end
+
+echo
+ echo "Smallest passing setup candidate (s): $setup_min"
+
+* Hold sweep: keep setup at 2 ns and reduce hold from 1 ns to 0.
+set hold_min = none
+foreach hold_trial 1000ps 950ps 900ps 850ps 800ps 750ps 700ps 650ps 600ps 550ps 500ps 450ps 400ps 350ps 300ps 250ps 200ps 150ps 100ps 50ps 0ps
+  alterparam TSETUP_TEST = 2n
+  alterparam THOLD_TEST = $hold_trial
+  reset
+  tran 10p 12n
+  meas tran q_hold_sample FIND v(Q) AT=8.5n
+  if q_hold_sample gt 0.9
+    set hold_min = $hold_trial
+    echo hold $hold_trial PASS
+  else
+    echo hold $hold_trial FAIL
+  end
+end
+
+echo
+ echo "Smallest passing hold candidate (s): $hold_min"
+
+alterparam TSETUP_TEST = $setup_min
+alterparam THOLD_TEST = 2n
+reset
+tran 10p 12n
+meas tran t_clk_setup WHEN v(CLK)=0.9 RISE=1
+meas tran t_d_setup WHEN v(D)=0.9 RISE=1
+let setup_measured = t_clk_setup-t_d_setup
+meas tran q_setup_final FIND v(Q) AT=8.5n
+set curplottitle="Minimum passing setup, post-layout DFF"
+plot v(CLK)+4 v(D)+2 v(Q)
+echo "Measured setup (ns), Q sample (V):"
+let setup_measured_ns = setup_measured/1e-9
+print setup_measured_ns q_setup_final
+
+alterparam TSETUP_TEST = 2n
+alterparam THOLD_TEST = $hold_min
+reset
+tran 10p 12n
+meas tran t_clk_hold WHEN v(CLK)=0.9 RISE=1
+meas tran t_d_hold WHEN v(D)=0.9 FALL=1
+let hold_measured = t_d_hold-t_clk_hold
+meas tran q_hold_final FIND v(Q) AT=8.5n
+set curplottitle="Minimum passing hold, post-layout DFF"
+plot v(CLK)+4 v(D)+2 v(Q)
+echo "Measured hold (ns), Q sample (V):"
+let hold_measured_ns = hold_measured/1e-9
+print hold_measured_ns q_hold_final
+
+.endc
+.end

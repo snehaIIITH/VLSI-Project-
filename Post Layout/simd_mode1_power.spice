@@ -1,0 +1,52 @@
+* Q4 power
+.include q4_topologies.spice
+.param SUPPLY=1.8
+.param TCLK=1.408325n
+.option scale=1
+.temp 27
+VDD vdd 0 {SUPPLY}
+VCLK CLK 0 PULSE(0 {SUPPLY} {TCLK/4} 50p 50p {TCLK/2} {TCLK})
+VCIN CIN0 0 PULSE(0 {SUPPLY} {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VSIMD SIMD_MODE 0 1.8
+VA0 A0 0 PULSE(0 {SUPPLY} {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VB0 B0 0 PULSE({SUPPLY} 0 {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VA1 A1 0 PULSE(0 {SUPPLY} {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VB1 B1 0 PULSE({SUPPLY} 0 {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VA2 A2 0 PULSE(0 {SUPPLY} {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VB2 B2 0 PULSE({SUPPLY} 0 {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VA3 A3 0 PULSE(0 {SUPPLY} {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VB3 B3 0 PULSE({SUPPLY} 0 {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VA4 A4 0 PULSE(0 {SUPPLY} {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VB4 B4 0 PULSE({SUPPLY} 0 {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VA5 A5 0 PULSE(0 {SUPPLY} {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VB5 B5 0 PULSE({SUPPLY} 0 {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VA6 A6 0 PULSE(0 {SUPPLY} {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VB6 B6 0 PULSE({SUPPLY} 0 {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VA7 A7 0 PULSE(0 {SUPPLY} {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+VB7 B7 0 PULSE({SUPPLY} 0 {0.8*TCLK} 50p 50p {TCLK} {2*TCLK})
+Xdut CIN0 A0 B0 A1 B1 A2 B2 A3 B3 A4 B4 A5 B5 A6 B6 A7 B7 SIMD_MODE CLK S0 S1 S2 S3 S4 S5 S6 S7 COUT0 COUT8 vdd 0 cla8_simd_q4
+CS0 S0 0 5f
+CS1 S1 0 5f
+CS2 S2 0 5f
+CS3 S3 0 5f
+CS4 S4 0 5f
+CS5 S5 0 5f
+CS6 S6 0 5f
+CS7 S7 0 5f
+CCOUT0 COUT0 0 5f
+CCOUT8 COUT8 0 5f
+.control
+set numdgt=10
+tran 5p 14.435331250n
+meas tran a0_q_vec0 FIND v(xdut.xcla0.ar0) AT=7.041625e-10
+meas tran b0_q_vec0 FIND v(xdut.xcla0.br0) AT=7.041625e-10
+meas tran a0_q_vec1 FIND v(xdut.xcla0.ar0) AT=2.1124875e-09
+meas tran b0_q_vec1 FIND v(xdut.xcla0.br0) AT=2.1124875e-09
+meas tran a7_q_vec1 FIND v(xdut.xcla1.ar3) AT=2.1124875n
+meas tran b7_q_vec1 FIND v(xdut.xcla1.br3) AT=2.1124875n
+let p_inst = -v(vdd)*i(VDD)
+meas tran pavg AVG p_inst FROM=0.352081250n TO=14.435331250n
+meas tran e10 INTEG p_inst FROM=0.352081250n TO=14.435331250n
+print pavg e10
+.endc
+.end

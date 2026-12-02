@@ -1,0 +1,73 @@
+* 2-INPUT CMOS XOR GATE - POST LAYOUT SIMULATION
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+.temp 27
+
+.param SUPPLY=1.8
+
+
+VDD vdd 0 {SUPPLY}
+
+VA A 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VB B 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+
+* INVERTER FOR B (Bb = B')
+M1004 Bb B vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1001 Bb B 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=0 PS=0
+
+* PASS-TRANSISTOR STAGE: X = A ? B : Bb (this is XNOR)
+M1003 X A Bb vdd CMOSP W=20 L=2 AD=280 PD=68 AS=560 PS=136
+M1005 X A B 0 CMOSN W=10 L=2 AD=90 PD=38 AS=90 PS=38
+
+* OUTPUT INVERTER: Y = NOT X (this is XOR)
+M1002 Y X vdd vdd CMOSP W=20 L=2 AD=280 PD=68 AS=560 PS=136
+M1000 Y X 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=180 PS=76
+
+* EXTRACTED PARASITIC CAPACITANCES
+
+C0 Y X 0.03f
+C1 vdd X 0.09f
+C3 A vdd 0.07f
+C4 B 0 0.66f
+C5 vdd Bb 0.02f
+C6 vdd Y 0.02f
+C8 vdd Bb 0.05f
+C9 vdd Bb 0.02f
+C10 B vdd 0.07f
+C11 B A 0.05f
+C12 0 X 0.05f
+C13 0 Y 0.04f
+C14 B Bb 0.03f
+C15 0 Bb 0.04f
+C16 A X 0.03f
+C18 Y 0 0.08f
+C19 vdd 0 0.23f
+C20 Bb 0 0.28f
+C21 X 0 0.24f
+C22 A 0 0.16f
+C23 B 0 0.25f
+C24 vdd 0 0.43f
+C25 vdd 0 1.67f
+
+* TRANSIENT ANALYSIS
+.control
+
+tran 10p 8n
+
+set curplottitle="Sneha 2025102023 xor2"
+
+
+set color0=white
+set color1=black
+
+set color2=red
+set color3=green
+set color4=blue
+
+plot v(A)+4 v(B)+2 v(Y)
+
+.endc
+
+.end

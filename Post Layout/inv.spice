@@ -1,0 +1,48 @@
+* CMOS INVERTER - POST LAYOUT SIMULATION
+*  (inverter.ext), parasitics included
+
+.include TSMC_180nm.txt
+
+.option scale=1
+.temp 27
+
+.param SUPPLY=1.8
+
+
+VDD vdd 0 {SUPPLY}
+
+* INPUT SIGNAL
+VA A 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+
+* PULL-UP: PMOS
+M1000 Y A vdd vdd CMOSP W=1.8u L=0.18u AD=2.268p PD=6.12u AS=2.268p PS=6.12u
+
+* PULL-DOWN: NMOS
+M1001 Y A 0 0 CMOSN W=0.9u L=0.18u AD=0.729p PD=3.42u AS=0.729p PS=3.42u
+
+* EXTRACTED PARASITIC CAPACITANCES
+C0 Y 0 0.04f
+C1 Y vdd 0.02f
+C2 A 0 0.05f
+C3 A vdd 0.07f
+C5 Y A 0.03f
+C7 Y 0 0.08f
+C8 vdd 0 0.12f
+C9 A 0 0.16f
+C10 vdd 0 1.64f
+
+* TRANSIENT ANALYSIS
+.control
+
+tran 10p 4n
+
+set curplottitle="eshanvi 2025112008 inverter"
+
+set color2=red
+set color3=green
+
+plot v(A)+2 v(Y)
+
+.endc
+
+.end

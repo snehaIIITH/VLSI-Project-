@@ -1,0 +1,398 @@
+* CARRY GENERATOR - POST LAYOUT SIMULATION
+
+
+.include TSMC_180nm.txt
+
+.option scale=1
+.temp 27
+
+.param SUPPLY=1.8
+
+
+VDD vdd 0 {SUPPLY}
+
+
+VP0 P0 0 PULSE(0 {SUPPLY} 2n 50p 50p 10n 20n)
+VP1 P1 0 PULSE(0 {SUPPLY} 4n 50p 50p 10n 20n)
+VP2 P2 0 PULSE(0 {SUPPLY} 6n 50p 50p 10n 20n)
+VP3 P3 0 PULSE(0 {SUPPLY} 8n 50p 50p 10n 20n)
+
+VG0 G0 0 PULSE(0 {SUPPLY} 1n 50p 50p 10n 20n)
+VG1 G1 0 PULSE(0 {SUPPLY} 3n 50p 50p 10n 20n)
+VG2 G2 0 PULSE(0 {SUPPLY} 5n 50p 50p 10n 20n)
+VG3 G3 0 PULSE(0 {SUPPLY} 7n 50p 50p 10n 20n)
+
+VC0 C0 0 PULSE(0 {SUPPLY} 9n 50p 50p 10n 20n)
+
+* SUBCIRCUIT DEFINITION FOR CARRY GENERATOR
+.subckt carry_generator P0 P1 P2 P3 G0 G1 G2 G3 C0 C1 C2 C3 C4 vdd 0
+
+M1000 vdd P0 nT10 vdd CMOSP W=1.8u L=0.18u ad=26.516p pd=12.0324u as=1.62p ps=0.81u
+M1001 vdd nT20 C2 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=1.782p ps=0.8262u
+M1002 vdd P1 nT31 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=1.782p ps=0.8262u
+M1003 vdd P2 nT43 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=2.754p ps=1.2474u
+M1004 nT20 G0 vdd vdd CMOSP W=1.8u L=0.18u ad=1.62p ps=0.81u as=0p ps=0p
+M1005 a_199_7# nG0 0 0 CMOSN W=1.8u L=0.18u ad=0.972p pd=0.4212u as=19.44p ps=9.234u
+M1006 a_659_7# P2 a_651_7# 0 CMOSN W=2.7u L=0.18u ad=1.458p pd=0.5832u as=1.458p ps=0.5832u
+M1007 nT32 P1 vdd vdd CMOSP W=1.8u L=0.18u ad=2.592p pd=1.2312u as=0p ps=0p
+M1008 a_719_7# P1 a_711_7# 0 CMOSN W=3.6u L=0.18u ad=1.944p pd=0.7452u as=1.944p ps=0.7452u
+M1009 nT30 G1 vdd vdd CMOSP W=1.8u L=0.18u ad=1.62p pd=0.81u as=0p ps=0p
+M1010 a_243_7# P1 0 0 CMOSN W=1.8u L=0.18u ad=0.972p pd=0.4212u as=0p ps=0p
+M1011 a_703_7# P3 0 0 CMOSN W=3.6u L=0.18u ad=1.944p pd=0.7452u as=0p ps=0p
+M1012 vdd P3 nT40 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=1.62p ps=0.81u
+M1013 vdd P3 nT42 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=2.592p ps=1.2312u
+M1014 vdd nT40 C4 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=2.754p ps=1.2474u
+M1015 nT21 C0 a_295_7# 0 CMOSN W=2.7u L=0.18u ad=1.215p pd=0.567u as=1.458p ps=0.5832u
+M1016 a_779_7# P1 a_771_7# 0 CMOSN W=4.5u L=0.18u ad=2.43p pd=0.9072u as=2.43p ps=0.9072u
+M1017 nT32 C0 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1018 a_487_7# P2 0 0 CMOSN W=3.6u L=0.18u ad=1.944p pd=0.7452u as=0p ps=0p
+M1019 a_763_7# P3 0 0 CMOSN W=4.5u L=0.18u ad=2.43p pd=0.9072u as=0p ps=0p
+M1020 a_839_7# nT40 a_831_7# 0 CMOSN W=4.5u L=0.18u ad=2.43p pd=0.9072u as=2.43p ps=0.9072u
+M1021 vdd nT31 C3 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=2.592p ps=1.2312u
+M1022 nT43 C0 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1023 a_547_7# nG2 0 0 CMOSN W=3.6u L=0.18u ad=1.944p pd=0.7452u as=0p ps=0p
+M1024 vdd P2 nT41 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=1.782p ps=0.8262u
+M1025 C1 nT10 a_199_7# 0 CMOSN W=1.8u L=0.18u ad=0.81p pd=0.4u as=0p ps=0p
+M1026 a_607_7# P3 0 0 CMOSN W=1.8u L=0.18u ad=0.972p pd=0.4212u as=0p ps=0p
+M1027 a_391_7# P2 0 0 CMOSN W=1.8u L=0.18u ad=0.972p pd=0.4212u as=0p ps=0p
+M1028 nG0 G0 vdd vdd CMOSP W=1.8u L=0.18u ad=0.81p pd=0.4u as=0p ps=0p
+M1029 nG1 G1 vdd vdd CMOSP W=1.8u L=0.18u ad=0.81p pd=0.4u as=0p ps=0p
+M1030 nT21 P1 vdd vdd CMOSP W=1.8u L=0.18u ad=1.782p pd=0.8262u as=0p ps=0p
+M1031 C4 nT43 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1032 nT31 G0 a_443_7# 0 CMOSN W=2.7u L=0.18u ad=1.215p pd=0.567u as=1.458p ps=0.5832u
+M1033 nT41 G1 a_659_7# 0 CMOSN W=2.7u L=0.18u ad=1.215p pd=0.567u as=0p ps=0p
+M1034 nT21 C0 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1035 nT42 G0 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1036 nG0 G0 0 0 CMOSN W=0.9u L=0.18u ad=0.405p pd=0.243u as=0p ps=0p
+M1037 a_435_7# P2 0 0 CMOSN W=2.7u L=0.18u ad=1.458p pd=0.5832u as=0p ps=0p
+M1038 nT32 C0 a_503_7# 0 CMOSN W=3.6u L=0.18u ad=1.62p pd=0.729u as=1.944p ps=0.7452u
+M1039 nT42 G0 a_719_7# 0 CMOSN W=3.6u L=0.18u ad=1.62p pd=0.729u as=0p ps=0p
+M1040 C1 nT10 vdd vdd CMOSP W=1.8u L=0.18u ad=1.62p pd=0.81u as=0p ps=0p
+M1041 nT10 C0 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1042 C3 nT32 a_563_7# 0 CMOSN W=3.6u L=0.18u ad=1.62p pd=0.729u as=1.944p ps=0.7452u
+M1043 a_787_7# P0 a_779_7# 0 CMOSN W=4.5u L=0.18u ad=2.43p pd=0.9072u as=0p ps=0p
+M1044 C2 nT21 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1045 vdd nG2 C3 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1046 nT43 P1 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1047 a_495_7# P1 a_487_7# 0 CMOSN W=3.6u L=0.18u ad=1.944p pd=0.7452u as=0p ps=0p
+M1048 a_847_7# nT41 a_839_7# 0 CMOSN W=4.5u L=0.18u ad=2.43p pd=0.9072u as=2.43p ps=0.9072u
+M1049 nT31 G0 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1050 a_155_7# P0 0 0 CMOSN W=1.8u L=0.18u ad=0.972p pd=0.4212u as=0p ps=0p
+M1051 a_339_7# nG1 0 0 CMOSN W=2.7u L=0.18u ad=1.458p pd=0.5832u as=0p ps=0p
+M1052 a_555_7# nT30 a_547_7# 0 CMOSN W=3.6u L=0.18u ad=1.944p pd=0.7452u as=1.944p ps=0.7452u
+M1053 nT40 G2 a_607_7# 0 CMOSN W=1.8u L=0.18u ad=0.81p pd=0.4u as=0p ps=0p
+M1054 C4 nT41 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1055 nT30 G1 a_391_7# 0 CMOSN W=1.8u L=0.18u ad=0.81p pd=0.4u as=0p ps=0p
+M1056 nG2 G2 vdd vdd CMOSP W=1.8u L=0.18u ad=0.81p pd=0.4u as=0p ps=0p
+M1057 nT40 G2 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1058 nT42 P2 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1059 a_443_7# P1 a_435_7# 0 CMOSN W=2.7u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1060 vdd P1 nT20 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1061 nT31 P2 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1062 nT41 G1 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1063 nT43 P3 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1064 nG2 G2 0 0 CMOSN W=0.9u L=0.18u ad=0.405p pd=0.243u as=0p ps=0p
+M1065 nG3 G3 0 0 CMOSN W=0.9u L=0.18u ad=0.405p pd=0.243u as=0p ps=0p
+M1066 a_503_7# P0 a_495_7# 0 CMOSN W=3.6u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1067 C2 nG1 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1068 C3 nT32 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1069 nT43 C0 a_787_7# 0 CMOSN W=4.5u L=0.18u ad=2.025p pd=0.891u as=0p ps=0p
+M1070 vdd P0 nT21 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1071 a_287_7# P1 0 0 CMOSN W=2.7u L=0.18u ad=1.458p pd=0.5832u as=0p ps=0p
+M1072 a_855_7# nT42 a_847_7# 0 CMOSN W=4.5u L=0.18u ad=2.43p pd=0.9072u as=0p ps=0p
+M1073 vdd nG0 C1 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1074 vdd P2 nT30 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1075 vdd P2 nT32 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1076 nT10 C0 a_155_7# 0 CMOSN W=1.8u L=0.18u ad=0.81p pd=0.4u as=0p ps=0p
+M1077 a_347_7# nT20 a_339_7# 0 CMOSN W=2.7u L=0.18u ad=1.458p pd=0.5832u as=0p ps=0p
+M1078 a_563_7# nT31 a_555_7# 0 CMOSN W=3.6u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1079 nG3 G3 vdd vdd CMOSP W=1.8u L=0.18u ad=0.81p pd=0.4u as=0p ps=0p
+M1080 vdd P0 nT32 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1081 nG1 G1 0 0 CMOSN W=0.9u L=0.18u ad=0.405p pd=0.243u as=0p ps=0p
+M1082 C4 nG3 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1083 C3 nT30 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1084 vdd P0 nT43 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1085 a_651_7# P3 0 0 CMOSN W=2.7u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1086 nT41 P3 vdd vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1087 nT20 G0 a_243_7# 0 CMOSN W=1.8u L=0.18u ad=0.81p pd=0.4u as=0p ps=0p
+M1088 a_711_7# P2 a_703_7# 0 CMOSN W=3.6u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1089 a_771_7# P2 a_763_7# 0 CMOSN W=4.5u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1090 vdd nT42 C4 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1091 a_295_7# P0 a_287_7# 0 CMOSN W=2.7u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1092 a_831_7# nG3 0 0 CMOSN W=4.5u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1093 C4 nT43 a_855_7# 0 CMOSN W=4.5u L=0.18u ad=2.025p pd=0.891u as=0p ps=0p
+M1094 vdd P1 nT42 vdd CMOSP W=1.8u L=0.18u ad=0p pd=0p as=0p ps=0p
+M1095 C2 nT21 a_347_7# 0 CMOSN W=2.7u L=0.18u ad=1.215p pd=0.567u as=0p ps=0p
+
+* EXTRACTED PARASITIC CAPACITANCES (gnd/Gnd merged into 0; shorted C220 removed)
+C0 nT10 nG3 0.54f
+C1 nG2 nT30 0.71f
+C2 0 nG2 0.35f
+C3 nT20 vdd 0.74f
+C4 P2 nT41 0.16f
+C5 nT20 nG2 0.17f
+C6 nT41 C0 0.09f
+C7 C4 nT43 0.08f
+C8 G1 nT30 0.25f
+C9 0 nT43 0.25f
+C10 0 G1 0.33f
+C11 C0 nG1 0.11f
+C12 0 nG0 0.35f
+C13 G0 G2 0.17f
+C14 P2 P1 6.56f
+C15 vdd nT32 1.28f
+C16 0 nT10 0.25f
+C17 C0 P1 0.65f
+C18 C0 C3 0.09f
+C19 G1 nT20 0.17f
+C20 nG2 nT32 0.09f
+C21 G0 P0 0.26f
+C22 G0 P3 0.26f
+C23 nT40 G0 0.09f
+C24 G2 P0 0.26f
+C25 nT21 nG1 0.09f
+C26 G2 P3 0.62f
+C27 nT21 nG3 0.17f
+C28 P2 nT30 0.25f
+C29 C0 nT30 0.19f
+C30 G1 nT32 0.17f
+C31 0 P2 0.66f
+C32 nT41 nT42 2.02f
+C33 nT21 P1 0.17f
+C34 0 C0 0.44f
+C35 nT40 G2 0.08f
+C36 0 G3 0.11f
+C37 nG3 nT42 0.09f
+C38 P1 nT42 0.16f
+C39 P0 P3 0.34f
+C40 nT20 C0 0.19f
+C41 nT40 P0 0.09f
+C42 nT40 P3 0.16f
+C43 0 nT21 0.25f
+C44 nT31 nG3 0.17f
+C45 G0 vdd 0.21f
+C46 nT31 P1 0.25f
+C47 P2 nT32 0.25f
+C48 nT31 C3 0.08f
+C49 C0 nT32 0.27f
+C50 C4 nT42 0.08f
+C51 0 nT42 0.25f
+C52 G2 vdd 0.11f
+C53 G0 nG2 0.17f
+C54 nT20 nT21 1.18f
+C55 G2 nG2 0.17f
+C56 vdd P0 0.21f
+C57 G0 G1 6.69f
+C58 nT31 nT30 1.81f
+C59 vdd P3 0.21f
+C60 nT31 0 0.25f
+C61 C2 vdd 0.87f
+C62 G0 nG0 0.17f
+C63 nT40 vdd 0.74f
+C64 P0 nG2 0.09f
+C65 G0 nT10 0.17f
+C66 G2 G1 5.70f
+C67 G2 nG0 0.09f
+C68 G2 nT10 0.17f
+C69 P0 nT43 0.08f
+C70 G1 P0 0.26f
+C71 P0 nG0 0.09f
+C72 G1 P3 0.17f
+C73 nT10 P0 0.25f
+C74 nT40 nT43 0.09f
+C75 C1 0 0.14f
+C76 nT40 G1 0.09f
+C77 G0 P2 0.43f
+C78 G0 C0 0.33f
+C79 nT31 nT32 1.29f
+C80 G0 G3 0.09f
+C81 G2 P2 0.26f
+C82 G2 C0 0.11f
+C83 G2 G3 0.13f
+C84 vdd nG2 0.39f
+C85 P2 P0 0.51f
+C86 P0 C0 1.66f
+C87 nT41 nG3 0.09f
+C88 P2 P3 3.62f
+C89 nT41 P1 0.09f
+C90 P3 C0 0.44f
+C91 G0 nT21 0.17f
+C92 nG3 nG1 0.09f
+C93 C2 C0 0.09f
+C94 nT40 P2 0.09f
+C95 nT40 C0 0.09f
+C96 P1 nG1 0.09f
+C97 vdd nT43 1.46f
+C98 G1 vdd 0.16f
+C99 G0 nT42 0.08f
+C100 G2 nT21 0.17f
+C101 vdd nG0 0.39f
+C102 nT10 vdd 0.74f
+C103 G1 nG2 0.17f
+C104 nG0 nG2 0.09f
+C105 P0 nT21 0.25f
+C106 nT10 nG2 0.17f
+C107 C4 nT41 0.08f
+C108 0 nT41 0.25f
+C109 C2 nT21 0.08f
+C110 nT31 G0 0.25f
+C111 nG3 nT30 0.17f
+C112 0 nG1 0.35f
+C113 P0 nT42 0.09f
+C114 0 nG3 0.35f
+C115 P1 nT30 0.17f
+C116 0 P1 0.66f
+C117 C3 nT30 0.08f
+C118 P3 nT42 0.16f
+C119 G1 nG0 0.09f
+C120 0 C3 0.14f
+C121 G1 nT10 0.17f
+C122 nT31 G2 0.17f
+C123 P2 vdd 0.32f
+C124 nT40 nT42 0.09f
+C125 vdd C0 0.21f
+C126 nT10 nG0 0.75f
+C127 nT20 nG1 0.73f
+C128 nT20 nG3 0.17f
+C129 vdd G3 0.05f
+C130 nT20 P1 0.25f
+C131 P2 nG2 0.09f
+C132 nG2 C0 0.11f
+C133 nT31 P0 0.17f
+C134 0 nT30 0.25f
+C135 0 C4 0.14f
+C136 P2 nT43 0.08f
+C137 nT43 C0 0.08f
+C138 nT32 nG3 0.17f
+C139 G1 P2 1.33f
+C140 G1 C0 0.22f
+C141 P1 nT32 0.25f
+C142 vdd nT21 0.92f
+C143 nT32 C3 0.08f
+C144 nG0 C0 0.11f
+C145 G1 G3 0.09f
+C146 nT10 C0 0.27f
+C147 0 nT20 0.25f
+C148 vdd nT42 1.28f
+C149 nG2 nT21 0.17f
+C150 nT32 nT30 0.09f
+C151 G1 nT21 0.17f
+C152 0 nT32 0.25f
+C153 nT31 vdd 0.92f
+C154 P2 C0 0.65f
+C155 nT43 nT42 1.42f
+C156 nT31 nG2 0.09f
+C157 G0 nT41 0.09f
+C158 G0 nG1 0.17f
+C159 G0 nG3 0.09f
+C160 nT31 G1 0.17f
+C161 G0 P1 1.80f
+C162 C1 vdd 0.68f
+C163 nT21 C0 0.27f
+C164 G2 nG1 0.09f
+C165 G2 nG3 0.09f
+C166 G2 P1 0.34f
+C167 P2 nT42 0.16f
+C168 P0 nT41 0.09f
+C169 C0 nT42 0.09f
+C170 nT41 P3 0.09f
+C171 P0 nG1 0.09f
+C172 nT40 nT41 2.53f
+C173 P0 P1 7.59f
+C174 G0 nT30 0.17f
+C175 P3 P1 0.34f
+C176 0 G0 0.44f
+C177 nT40 nG3 0.70f
+C178 nT40 P1 0.09f
+C179 C1 nG0 0.08f
+C180 nT31 P2 0.17f
+C181 nT31 C0 0.19f
+C182 C1 nT10 0.08f
+C183 G2 nT30 0.17f
+C184 0 G2 0.22f
+C185 G0 nT20 0.25f
+C186 P0 nT30 0.17f
+C187 G2 nT20 0.17f
+C188 0 P0 0.44f
+C189 0 P3 0.44f
+C190 C2 0 0.14f
+C191 nT40 C4 0.08f
+C192 nT40 0 0.25f
+C193 vdd nT41 0.92f
+C194 G0 nT32 0.17f
+C195 nT20 P0 0.17f
+C196 C1 C0 0.13f
+C197 vdd nG1 0.39f
+C198 vdd nG3 0.39f
+C199 C2 nT20 0.08f
+C200 vdd P1 0.32f
+C201 G2 nT32 0.17f
+C202 vdd C3 1.22f
+C203 nG2 nG1 2.64f
+C204 nG2 nG3 4.42f
+C205 nG2 P1 0.09f
+C206 nG2 C3 0.08f
+C207 P0 nT32 0.25f
+C208 nT43 nT41 0.09f
+C209 G1 nT41 0.08f
+C210 G1 nG1 0.17f
+C211 nT43 nG3 0.09f
+C212 G1 nG3 0.09f
+C213 nT43 P1 0.08f
+C214 nG0 nG1 1.57f
+C215 G1 P1 0.34f
+C216 vdd nT30 0.74f
+C217 nG0 nG3 0.09f
+C218 C4 vdd 1.41f
+C219 nT10 nG1 0.17f
+C221 C4 0 0.10f
+C222 C3 0 0.10f
+C223 C2 0 0.10f
+C224 P3 0 0.10f
+C225 P2 0 0.78f
+C226 P1 0 0.74f
+C227 C0 0 0.10f
+C228 P0 0 0.19f
+C229 G3 0 0.10f
+C230 G2 0 0.23f
+C231 G1 0 0.25f
+C232 G0 0 0.32f
+C233 vdd 0 0.02f
+C234 nT43 0 6.04f
+C235 nT42 0 5.90f
+C236 nT41 0 5.90f
+C237 nT40 0 5.89f
+C238 nG3 0 6.33f
+C239 nT32 0 4.72f
+C240 nT31 0 4.76f
+C241 nT30 0 4.79f
+C242 nG2 0 5.14f
+C243 nT21 0 4.27f
+C244 nT20 0 4.30f
+C245 nG1 0 4.59f
+C246 nT10 0 4.01f
+C247 nG0 0 4.27f
+
+.ends carry_generator
+
+* INSTANTIATE CARRY GENERATOR
+X1 P0 P1 P2 P3 G0 G1 G2 G3 C0 C1 C2 C3 C4 vdd 0 carry_generator
+
+
+
+
+
+* TRANSIENT ANALYSIS AND WAVEFORMS
+.control
+tran 10p 20n
+
+
+set curplottitle="Sneha 2025102023 carry_gen"
+
+plot v(P3)+22 v(P2)+20 v(P1)+18 v(P0)+16 v(C3)+14 v(C2)+12 v(C1)+10 v(C0)+8 
+
+.endc
+
+.end
+
+.end

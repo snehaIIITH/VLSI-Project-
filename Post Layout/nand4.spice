@@ -1,0 +1,74 @@
+* 4-INPUT CMOS NAND GATE - POST LAYOUT SIMULATION
+*  
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+.temp 27
+
+.param SUPPLY=1.8
+
+VDD vdd 0 {SUPPLY}
+
+VA A 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VB B 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+VC C 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 4n 8n)
+VD D 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 8n 16n)
+
+* PULL-UP NETWORK: FOUR PMOS IN PARALLEL (body tied to vdd)
+M1000 Y C vdd vdd CMOSP W=20 L=2 AD=640 PD=224 AS=480 PS=208
+M1001 Y B vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1006 Y A vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1007 Y D vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+
+* PULL-DOWN NETWORK: FOUR NMOS IN SERIES (A at ground, D at output)
+M1002 N1 A 0 0 CMOSN W=40 L=2 AD=552 PD=194 AS=240 PS=92
+M1004 N2 B N1 0 CMOSN W=40 L=2 AD=0 PD=0 AS=0 PS=0
+M1003 N3 C N2 0 CMOSN W=40 L=2 AD=580 PD=190 AS=588 PS=194
+M1005 Y D N3 0 CMOSN W=40 L=2 AD=360 PD=98 AS=0 PS=0
+
+* EXTRACTED PARASITIC CAPACITANCES
+C0 D vdd 0.18f
+C1 D vdd 0.08f
+C2 D Y 0.28f
+C3 Y N3 0.03f
+C4 A vdd 0.18f
+C5 A vdd 0.08f
+C6 Y N2 0.03f
+C8 Y vdd 0.22f
+C9 Y vdd 0.23f
+C10 vdd B 0.21f
+C11 vdd B 0.08f
+C12 Y B 0.24f
+C13 vdd C 0.21f
+C14 vdd C 0.08f
+C15 Y C 0.27f
+C17 Y 0 0.05f
+C18 D 0 0.13f
+C19 C 0 0.10f
+C20 B 0 0.10f
+C21 A 0 0.10f
+C22 vdd 0 2.71f
+
+* TRANSIENT ANALYSIS
+.control
+
+
+tran 10p 32n
+
+
+set curplottitle="Sneha-Q5-2025102023"
+
+set color0=white
+set color1=black
+set color2=red
+set color3=green
+set color4=yellow
+set color5=blue
+set color6=magenta
+
+plot v(A)+8 v(B)+6 v(C)+4 v(D)+2 v(Y)-2
+
+.endc
+
+.end

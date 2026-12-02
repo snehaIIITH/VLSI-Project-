@@ -1,0 +1,64 @@
+* 3-INPUT CMOS NAND GATE - POST LAYOUT SIMULATION
+
+.include TSMC_180nm.txt
+
+.option scale=1
+.temp 27
+
+.param SUPPLY=1.8
+
+
+VDD vdd 0 {SUPPLY}
+
+VA A 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VB B 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+VC C 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 4n 8n)
+
+* PULL-UP NETWORK: THREE PMOS IN PARALLEL (body tied to vdd)
+M1000 Y C vdd vdd CMOSP W=1.8u L=0.18u AD=3.888p PD=15.12u AS=2.916p PS=14.04u
+M1001 Y B vdd vdd CMOSP W=1.8u L=0.18u AD=0p PD=0u AS=0p PS=0u
+M1004 Y A vdd vdd CMOSP W=1.8u L=0.18u AD=0p PD=0u AS=0p PS=0u
+
+* PULL-DOWN NETWORK: THREE NMOS IN SERIES (A at ground, C at output)
+M1002 N1 A 0 0 CMOSN W=2.7u L=0.18u AD=3.4182p PD=13.86u AS=1.458p PS=6.48u
+M1005 N2 B N1 0 CMOSN W=2.7u L=0.18u AD=0p PD=0u AS=0p PS=0u
+M1003 Y C N2 0 CMOSN W=2.7u L=0.18u AD=2.187p PD=7.02u AS=3.6288p PS=13.86u
+
+* EXTRACTED PARASITIC CAPACITANCES
+C0 vdd C 0.18f
+C1 N2 Y 0.03f
+C2 vdd A 0.08f
+C3 vdd A 0.18f
+C4 Y B 0.23f
+C5 vdd B 0.08f
+C6 vdd Y 0.17f
+C7 vdd B 0.21f
+C8 vdd Y 0.16f
+C10 C Y 0.27f
+C11 vdd C 0.08f
+C13 Y 0 0.03f
+C15 C 0 0.13f
+C16 B 0 0.10f
+C17 A 0 0.10f
+C18 vdd 0 1.95f
+
+* TRANSIENT ANALYSIS
+.control
+
+tran 10p 16n
+
+set curplottitle="Sneha 2025102023 nand3"
+
+set color0=white
+set color1=black
+
+set color2=red
+set color3=green
+set color4=yellow
+set color5=blue
+
+plot v(A)+6 v(B)+4 v(C)+2 v(Y)
+
+.endc
+
+.end

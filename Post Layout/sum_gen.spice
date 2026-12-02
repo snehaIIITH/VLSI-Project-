@@ -1,0 +1,178 @@
+* 4-BIT SUM GENERATOR (S = P XOR C) - POST LAYOUT SIMULATION
+
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+.temp 27
+
+.param SUPPLY=1.8
+
+
+VDD vdd 0 {SUPPLY}
+
+VP0 P0 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VP1 P1 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VP2 P2 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VP3 P3 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VC0 C0 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+VC1 C1 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+VC2 C2 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+VC3 C3 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+
+* ---------------- BIT 0 ----------------
+M1007 P0b P0 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=0 PS=0
+M1015 P0b P0 vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1000 X0 C0 P0b vdd CMOSP W=20 L=2 AD=280 PD=68 AS=560 PS=136
+M1003 X0 C0 P0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=90 PS=38
+M1013 S0 X0 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=0 PS=0
+M1019 S0 X0 vdd vdd CMOSP W=20 L=2 AD=280 PD=68 AS=0 PS=0
+
+* ---------------- BIT 1 ----------------
+M1010 P1b P1 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=0 PS=0
+M1024 P1b P1 vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1021 X1 C1 P1b vdd CMOSP W=20 L=2 AD=280 PD=68 AS=560 PS=136
+M1005 X1 C1 P1 0 CMOSN W=10 L=2 AD=90 PD=38 AS=90 PS=38
+M1017 S1 X1 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=0 PS=0
+M1002 S1 X1 vdd vdd CMOSP W=20 L=2 AD=280 PD=68 AS=2240 PS=544
+
+* ---------------- BIT 2 ----------------
+M1001 P2b P2 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=720 PS=304
+M1011 P2b P2 vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1006 X2 C2 P2b vdd CMOSP W=20 L=2 AD=280 PD=68 AS=560 PS=136
+M1018 X2 C2 P2 0 CMOSN W=10 L=2 AD=90 PD=38 AS=90 PS=38
+M1008 S2 X2 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=0 PS=0
+M1016 S2 X2 vdd vdd CMOSP W=20 L=2 AD=280 PD=68 AS=0 PS=0
+
+* ---------------- BIT 3 ----------------
+M1004 P3b P3 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=0 PS=0
+M1014 P3b P3 vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1009 X3 C3 P3b vdd CMOSP W=20 L=2 AD=280 PD=68 AS=560 PS=136
+M1022 X3 C3 P3 0 CMOSN W=10 L=2 AD=90 PD=38 AS=90 PS=38
+M1012 S3 X3 0 0 CMOSN W=10 L=2 AD=90 PD=38 AS=0 PS=0
+M1020 S3 X3 vdd vdd CMOSP W=20 L=2 AD=280 PD=68 AS=0 PS=0
+
+* EXTRACTED PARASITIC CAPACITANCES
+* (n-wells merged into vdd, GND/Gnd merged into 0)
+C0 S1 vdd 0.02f
+C1 S2 0 0.04f
+C2 P2b vdd 0.02f
+C3 X2 vdd 0.09f
+C7 P0b vdd 0.05f
+C9 P1 C1 0.05f
+C10 C1 vdd 0.07f
+C12 S0 0 0.04f
+C13 X3 0 0.05f
+C14 X2 0 0.05f
+C15 S3 0 0.04f
+C19 C2 X2 0.03f
+C20 P0b vdd 0.02f
+C23 P1b vdd 0.02f
+C25 C0 vdd 0.07f
+C27 P2b P2 0.03f
+C29 P3b P3 0.03f
+C30 P1 vdd 0.07f
+C31 P2 0 0.66f
+C32 P3b 0 0.04f
+C35 X0 0 0.05f
+C36 P3b P1 0.14f
+C37 S0 vdd 0.02f
+C38 P2b vdd 0.02f
+C39 P0 vdd 0.07f
+C42 X1 0 0.05f
+C43 C2 P2 0.05f
+C44 X1 vdd 0.09f
+C46 P2b P0 0.14f
+C47 X3 C3 0.03f
+C48 S2 X2 0.03f
+C49 C3 vdd 0.07f
+C50 P1b 0 0.04f
+C51 P1 P1b 0.03f
+C53 P1b vdd 0.02f
+C54 P3b vdd 0.05f
+C55 P2b 0 0.04f
+C56 P0 0 0.66f
+C57 P3 0 0.66f
+C58 C2 vdd 0.07f
+C61 P1 0 0.66f
+C64 X3 vdd 0.09f
+C65 P1b vdd 0.05f
+C66 S3 X3 0.03f
+C67 P2b vdd 0.05f
+C68 S3 vdd 0.02f
+C69 P0 vdd 0.34f
+C70 P3b vdd 0.02f
+C72 X0 vdd 0.09f
+C73 P1 vdd 0.34f
+C76 C0 X0 0.03f
+C77 P0b vdd 0.02f
+C78 X1 S1 0.03f
+C79 P2 vdd 0.07f
+C82 P0 P0b 0.03f
+C83 S2 vdd 0.02f
+C84 P3 vdd 0.07f
+C85 P0b 0 0.04f
+C86 X0 S0 0.03f
+C87 C1 X1 0.03f
+C89 P3b vdd 0.02f
+C90 P0 C0 0.05f
+C91 P3 C3 0.05f
+C92 S1 0 0.04f
+C101 S3 0 0.04f
+C102 vdd 0 0.75f
+C103 P3b 0 0.06f
+C104 S2 0 0.08f
+C105 P2b 0 0.28f
+C106 X3 0 0.24f
+C107 C3 0 0.16f
+C108 P3 0 0.25f
+C109 X2 0 0.24f
+C110 C2 0 0.16f
+C111 P2 0 0.25f
+C112 S1 0 0.08f
+C113 P1b 0 0.28f
+C114 S0 0 0.08f
+C115 P0b 0 0.28f
+C116 X1 0 0.24f
+C117 C1 0 0.11f
+C118 P1 0 0.14f
+C119 X0 0 0.24f
+C120 C0 0 0.16f
+C121 P0 0 0.14f
+C122 vdd 0 2.44f
+C123 vdd 0 1.05f
+C124 vdd 0 0.56f
+C125 vdd 0 1.67f
+C126 vdd 0 2.44f
+C127 vdd 0 1.05f
+C128 vdd 0 0.56f
+C129 vdd 0 1.67f
+
+* TRANSIENT ANALYSIS
+.control
+
+tran 10p 8n
+
+set curplottitle="Sneha 2025102023 sum_gen"
+
+
+set color0=white
+set color1=black
+
+set color2=red
+set color3=green
+set color4=yellow
+set color5=blue
+set color6=magenta
+set color7=cyan
+
+plot v(P0)+4 v(C0)+2 v(S0)
+plot v(P1)+4 v(C1)+2 v(S1)
+plot v(P2)+4 v(C2)+2 v(S2)
+plot v(P3)+4 v(C3)+2 v(S3)
+
+plot v(P0)+24 v(P1)+22 v(P2)+20 v(P3)+18 v(C0)+16 v(C1)+14 v(C2)+12 v(C3)+10 v(S0)+6 v(S1)+4 v(S2)+2 v(S3)
+
+.endc
+
+.end

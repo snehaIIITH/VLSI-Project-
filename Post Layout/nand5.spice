@@ -1,0 +1,81 @@
+* 5-INPUT CMOS NAND GATE - POST LAYOUT SIMULATION
+
+.include TSMC_180nm.txt
+
+.option scale=0.09u
+.temp 27
+
+.param SUPPLY=1.8
+
+VDD vdd 0 {SUPPLY}
+
+VA A 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 1n 2n)
+VB B 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 2n 4n)
+VC C 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 4n 8n)
+VD D 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 8n 16n)
+VE E 0 PULSE(0 {SUPPLY} 0.1n 50p 50p 16n 32n)
+
+* PULL-UP NETWORK: FIVE PMOS IN PARALLEL (body tied to vdd)
+M1000 Y C vdd vdd CMOSP W=20 L=2 AD=800 PD=280 AS=600 PS=260
+M1002 Y B vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1006 Y E vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1007 Y A vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+M1008 Y D vdd vdd CMOSP W=20 L=2 AD=0 PD=0 AS=0 PS=0
+
+* PULL-DOWN NETWORK: FIVE NMOS IN SERIES (A at ground, E at output)
+M1009 N1 A 0 0 CMOSN W=50 L=2 AD=0 PD=0 AS=300 PS=112
+M1004 N2 B N1 0 CMOSN W=50 L=2 AD=0 PD=0 AS=682 PS=234
+M1001 N3 C N2 0 CMOSN W=50 L=2 AD=720 PD=230 AS=728 PS=234
+M1005 N4 D N3 0 CMOSN W=50 L=2 AD=0 PD=0 AS=0 PS=0
+M1003 Y E N4 0 CMOSN W=50 L=2 AD=450 PD=118 AS=724 PS=232
+
+* EXTRACTED PARASITIC CAPACITANCES
+C0 vdd B 0.08f
+C1 Y vdd 0.27f
+C2 E vdd 0.18f
+C3 Y N3 0.03f
+C4 C vdd 0.21f
+C5 vdd D 0.08f
+C6 Y N4 0.03f
+C9 vdd A 0.08f
+C10 vdd Y 0.30f
+C11 vdd E 0.08f
+C12 vdd C 0.08f
+C13 B Y 0.24f
+C14 Y D 0.28f
+C15 N2 Y 0.03f
+C17 Y E 0.27f
+C18 Y C 0.27f
+C20 B vdd 0.21f
+C21 D vdd 0.21f
+C22 A vdd 0.18f
+C24 Y 0 0.07f
+C25 E 0 0.13f
+C26 D 0 0.10f
+C27 C 0 0.10f
+C28 B 0 0.10f
+C29 A 0 0.10f
+C30 vdd 0 4.46f
+
+* TRANSIENT ANALYSIS
+.control
+
+tran 10p 64n
+
+set curplottitle="Sneha-Q5-2025102023"
+
+set color0=white
+set color1=black
+
+set color2=red
+set color3=green
+set color4=yellow
+set color5=blue
+set color6=magenta
+set color7=cyan
+
+plot v(A)+10 v(B)+8 v(C)+6 v(D)+4 v(E)+2 v(Y)-2
+
+.endc
+
+.end
